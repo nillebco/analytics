@@ -43,7 +43,7 @@ click==8.5.1
     #   uvicorn
 cookiecutter==2.7.1
     # via cruft
-coverage==7.17.4
+coverage==7.18.0
     # via pytest-cov
 cruft==2.16.0
     # via -r dev-requirements.in
@@ -51,7 +51,7 @@ distlib==0.4.4
     # via virtualenv
 fastapi==0.165.0
     # via -r requirements.in
-filelock==4.3.0
+filelock==4.3.2
     # via
     #   python-discovery
     #   virtualenv
@@ -69,7 +69,7 @@ httpcore==1.0.9
     # via httpx
 httptools==0.9.0
     # via uvicorn
-httpx==0.28.1
+httpx==0.29.0
     # via -r requirements.in
 identify==2.6.20
     # via pre-commit
@@ -108,7 +108,7 @@ nodeenv==1.12.0
     # via pre-commit
 opentelemetry-api==1.45.2
     # via fastapi
-packaging==26.3
+packaging==26.4
     # via
     #   black
     #   pytest
@@ -117,7 +117,7 @@ pathspec==1.1.1
     # via
     #   black
     #   mypy
-platformdirs==4.14.8
+platformdirs==4.14.9
     # via
     #   black
     #   virtualenv
@@ -154,7 +154,7 @@ pytest-vcr==1.0.2
     # via -r dev-requirements.in
 python-dateutil==4.0.0
     # via arrow
-python-discovery==1.9.6
+python-discovery==1.9.8
     # via virtualenv
 python-dotenv==1.2.4
     # via
@@ -197,7 +197,7 @@ stevedore==5.10.0
     # via bandit
 text-unidecode==1.3
     # via python-slugify
-typer==0.29.2
+typer==0.29.3
     # via cruft
 types-pyyaml==6.0.12.20261122
     # via -r dev-requirements.in
@@ -232,7 +232,7 @@ user-agents==2.2.0
     # via -r requirements.in
 uuid7==0.1.0
     # via -r requirements.in
-uvicorn==0.54.0
+uvicorn==0.55.0
     # via -r requirements.in
 uvloop==0.23.0
     # via uvicorn
@@ -240,7 +240,7 @@ vcrpy==9.4.2
     # via
     #   -r dev-requirements.in
     #   pytest-vcr
-virtualenv==21.15.12
+virtualenv==21.15.14
     # via pre-commit
 watchdog==7.1.1
     # via -r dev-requirements.in
