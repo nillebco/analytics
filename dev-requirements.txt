@@ -47,11 +47,11 @@ coverage==7.18.0
     # via pytest-cov
 cruft==2.16.0
     # via -r dev-requirements.in
-distlib==0.4.4
+distlib==0.4.5
     # via virtualenv
-fastapi==0.165.2
+fastapi==0.168.0
     # via -r requirements.in
-filelock==4.3.3
+filelock==4.5.3
     # via
     #   python-discovery
     #   virtualenv
@@ -73,7 +73,7 @@ httpx==0.29.0
     # via -r requirements.in
 identify==2.6.20
     # via pre-commit
-idna==3.21
+idna==3.22
     # via
     #   anyio
     #   httpx
@@ -117,7 +117,7 @@ pathspec==1.1.1
     # via
     #   black
     #   mypy
-platformdirs==4.14.9
+platformdirs==4.14.10
     # via
     #   black
     #   virtualenv
@@ -154,13 +154,13 @@ pytest-vcr==1.0.2
     # via -r dev-requirements.in
 python-dateutil==4.0.0
     # via arrow
-python-discovery==1.9.10
+python-discovery==1.9.12
     # via virtualenv
 python-dotenv==1.2.4
     # via
     #   -r requirements.in
     #   uvicorn
-python-slugify==9.2.0
+python-slugify==9.2.1
     # via cookiecutter
 pytokens==0.4.1
     # via black
@@ -179,7 +179,7 @@ rich==15.0.0
     #   bandit
     #   cookiecutter
     #   typer
-ruff==0.17.6
+ruff==0.17.7
     # via -r dev-requirements.in
 shellingham==1.5.4
     # via typer
@@ -232,15 +232,15 @@ user-agents==2.2.0
     # via -r requirements.in
 uuid7==0.1.0
     # via -r requirements.in
-uvicorn==0.55.0
+uvicorn==0.56.0
     # via -r requirements.in
-uvloop==0.23.0
+uvloop==0.24.0
     # via uvicorn
 vcrpy==9.4.2
     # via
     #   -r dev-requirements.in
     #   pytest-vcr
-virtualenv==21.16.0
+virtualenv==21.17.5
     # via pre-commit
 watchdog==7.1.1
     # via -r dev-requirements.in
