@@ -15,4 +15,9 @@ resource "hcloud_server" "podman" {
     # terraform: resolve the relative path to the file
     B64_DEVOPS_CONTENT = base64encode(file("${path.module}/configuration/devops"))
   })
+
+  # user_data embeds configuration/devops; editing that script must not recreate the server
+  lifecycle {
+    ignore_changes = [user_data]
+  }
 }

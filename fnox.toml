@@ -1,0 +1,8 @@
+default_provider = "protonpass-personal"
+
+[providers.protonpass-personal]
+type = "proton-pass"
+vault = "Personal"
+
+[secrets]
+POSTGRES_PASSWORD = { value = "pass://Personal/analytics - Postgres password/note" }
