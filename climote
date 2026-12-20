@@ -36,6 +36,14 @@ upload_image() {
     echo "now execute './cliops load-and-start $APP_NAME $VERSION $PORT' on the server"
 }
 
+start_pgsql() {
+    # run as: fnox exec -- ./climote pgsql
+    : "${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is not set; run via 'fnox exec -- ./climote pgsql'}"
+    get_server_ip
+    # the password travels over ssh stdin, not on any command line
+    printf '%s\n' "$POSTGRES_PASSWORD" | ssh -i $ssh_key_file devops@$server_ip 'cd /home/devops/apps && bash ./devops pgsql'
+}
+
 upload_cliops() {
     get_server_ip
     scp -i $ssh_key_file cliops devops@$server_ip:/home/devops/apps/cliops
@@ -72,10 +80,13 @@ case "$1" in
     upload-cliops)
         upload_cliops
         ;;
+    pgsql)
+        start_pgsql
+        ;;
     server-ip)
         get_server_ip
         ;;
     *)
-        echo "Error: Invalid command. Available commands: ssh | tunnel | upload-image"
+        echo "Error: Invalid command. Available commands: ssh | tunnel | upload-image | pgsql"
         ;;
 esac

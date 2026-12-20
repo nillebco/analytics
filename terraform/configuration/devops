@@ -43,6 +43,13 @@ if [ "$1" == "install" ]; then
     # check caddy service logs with
     # journalctl --user -u caddy.service
 elif [ "$1" == "pgsql" ]; then
+    # POSTGRES_PASSWORD comes from the environment (or stdin), never from this file.
+    # From your computer: fnox exec -- ./climote pgsql
+    if [ -z "$POSTGRES_PASSWORD" ] && [ ! -t 0 ]; then
+        IFS= read -r POSTGRES_PASSWORD
+    fi
+    : "${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD (see README: fnox exec -- ./climote pgsql)}"
+    export POSTGRES_PASSWORD
     podman pod create --name pgsql-pod --network=services-network -p 5432:5432
-    podman run --pod pgsql-pod -d --name pgsql --restart=always -v $(pwd)/postgres-data:/var/lib/postgresql/data -e POSTGRES_USER=admin -e POSTGRES_DB=admin -e POSTGRES_PASSWORD=Jjfq7BX3uNZdfRvLmWD42qTiozU8jfhh3Uzjq4wCeeTshRSg2Hv2QgqtC2ZeNtUx docker.io/pgvector/pgvector:pg16
+    podman run --pod pgsql-pod -d --name pgsql --restart=always -v $(pwd)/postgres-data:/var/lib/postgresql/data -e POSTGRES_USER=admin -e POSTGRES_DB=admin -e POSTGRES_PASSWORD docker.io/pgvector/pgvector:pg16
 fi
